@@ -1,0 +1,7 @@
+{
+  "name": "Games platform",
+  "description": "Check game.yaml, build, and publish to GitHub Pages through the org's shared workflow.",
+  "iconName": "octicon rocket",
+  "categories": ["JavaScript", "TypeScript", "HTML"],
+  "filePatterns": ["game.yaml$"]
+}
