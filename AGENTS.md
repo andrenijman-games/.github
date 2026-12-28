@@ -58,7 +58,8 @@ gh api repos/andrenijman-games/<name>/commits/$(git rev-parse HEAD)/status --jq 
 | `pending`, building | Wait and look again every 30 seconds or so. |
 | `pending`, waiting for Andre's approval | You're done. Tell the person that Andre has to approve it. |
 | `success` | Open the live address, play it, and give the person the link. |
-| `failure` or `error` | Read the log, fix it, push again. The run's number is in `target_url`: `gh run view <number> -R AndreNijman/games-site --log-failed` |
+| `failure` | Open the run in `target_url` and read why: `gh run view <number> -R AndreNijman/games-site --log-failed`. Fix it and push again. If Andre rejected it, don't push it again; tell the person, so they can ask what to change. |
+| `error` | The game is live but its card on the hub isn't updated. Tell the person to let Andre know. |
 
 Never tell the person it is live unless you opened the address and saw the new version.
 
