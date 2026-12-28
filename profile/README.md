@@ -2,13 +2,25 @@
 
 Push a game here and it goes live, with its own address and a card on the hub.
 
-## Start
+## Using an AI agent? Paste this
+
+Works with Claude Code, Codex, Cursor or anything else that can run commands. Say what you want on the last line.
+
+```text
+Read https://raw.githubusercontent.com/andrenijman-games/.github/main/AGENTS.md and follow it.
+Do everything yourself, and don't stop until my game is live or waiting for approval.
+My game:
+```
+
+Every game made from the template already has these rules in it, so later on you can just ask for changes.
+
+## Or do it yourself
 
 1. Open [template-game](https://github.com/andrenijman-games/template-game) and choose **Use this template**. Make it a **public** repository in this organisation.
 2. Its name is its address: `space-goats` becomes `space-goats.andrenijman.com`.
 3. Fill in `game.yaml` and push.
 
-Already have a game? Put its repository here and add a `game.yaml`. This is enough for a plain HTML game:
+Already have a game? Put its repository here and add a `game.yaml`, plus `AGENTS.md` and `CLAUDE.md` from the template. This is enough for a plain HTML game:
 
 ```yaml
 name: Space Goats
