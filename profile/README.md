@@ -1,9 +1,68 @@
-# games.andrenijman.com
+# Make a game for [games.andrenijman.com](https://games.andrenijman.com/)
 
-Free browser games. No downloads, no payments, and no account needed except
-where a game says so. Every game lives in its own repository here and is
-served at its own `*.andrenijman.com` address.
+Push a game here and it goes live, with its own address and a card on the hub.
 
-**[Play them all →](https://games.andrenijman.com/)**
+## Start
 
-Making one? Start at [CONTRIBUTING.md](https://github.com/andrenijman-games/.github/blob/main/CONTRIBUTING.md).
+1. Open [template-game](https://github.com/andrenijman-games/template-game) and choose **Use this template**. Make it a **public** repository in this organisation.
+2. Its name is its address: `space-goats` becomes `space-goats.andrenijman.com`.
+3. Fill in `game.yaml` and push.
+
+Already have a game? Put its repository here and add a `game.yaml`. This is enough for a plain HTML game:
+
+```yaml
+name: Space Goats
+description: Goats in space. Jump between asteroids and headbutt satellites, alone or with a friend.
+author: Your Name
+genre: [Platformer]
+screenshot: screenshot.png
+```
+
+The mark next to your commit shows how it's going. Click it for the log, or for the link once it's live.
+
+Some people's games go live straight away. For everyone else Andre approves each version first, and the commit says it's waiting.
+
+## All of game.yaml
+
+| Setting | |
+|---|---|
+| `name`, `author` | up to 40 characters |
+| `description` | 40 to 400 characters: what it is and what's in it |
+| `genre` | 1 to 4; include `Multiplayer` if it's online |
+| `screenshot` | PNG, JPEG or WebP, at least 800 pixels wide |
+| `meta` | the short line on the card |
+| `alt` | what the screenshot shows, for people who can't see it |
+| `publish` | `false` takes the game offline |
+| `build` | `install`, `checks`, `command` and `output` |
+| `server` | online play, below |
+
+With a `package.json`, the build is `npm ci`, `npm run build`, and the `dist` folder. Without one, your files are published as they are. For anything else:
+
+```yaml
+build:
+  install: npm ci
+  checks: [npm test]     # must pass before it goes live
+  command: npm run build
+  output: build
+```
+
+## Online play
+
+A server is a Cloudflare Worker in your repository. You don't need an account or a wrangler file.
+
+```yaml
+server:
+  main: src/server.ts
+  rooms:
+    ROOMS: Room          # env.ROOMS, a Durable Object class exported by main
+  health: /health
+```
+
+It answers `/ws`, `/api/*` and `/health` on your game's own address. Set `paths` to change that. Check that a WebSocket's `Origin` is `env.ALLOWED_ORIGINS`. The template has a working example.
+
+## Rules
+
+- No passwords or keys in a repository. Everything here is public.
+- Only use art, music and names you're allowed to use.
+- No ads, payments or trackers.
+- Changing someone else's game? Open a pull request unless they've said to go ahead.
