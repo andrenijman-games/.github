@@ -18,7 +18,7 @@ Every game made from the template already has these rules in it, so later on you
 
 1. Open [template-game](https://github.com/andrenijman-games/template-game) and choose **Use this template**. Make it a **public** repository in this organisation.
 2. Its name is its address: `space-goats` becomes `space-goats.andrenijman.com`.
-3. Fill in `game.yaml` and push.
+3. Make your game, fill in `game.yaml` and push. Until its name and author are yours, nothing goes live.
 
 Already have a game? Put its repository here and add a `game.yaml`, plus `AGENTS.md` and `CLAUDE.md` from the template. This is enough for a plain HTML game:
 

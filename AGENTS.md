@@ -18,7 +18,7 @@ New game:
 gh repo create andrenijman-games/<name> --public --template andrenijman-games/template-game --clone
 ```
 
-This deploys the starter game straight away, so replace it soon.
+The first commit gets a red mark, because `game.yaml` still has the starter's name and author. That's expected: it goes live once you've made the game and filled those in.
 
 Existing game: put it in a public repository in the organisation, then add `game.yaml`, a screenshot, and `AGENTS.md` and `CLAUDE.md` from the [template](https://github.com/andrenijman-games/template-game). Before the first push, look through the files **and the git history** for keys and passwords, because all of it becomes public.
 
